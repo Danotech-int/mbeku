@@ -22,16 +22,19 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B6E4F), // 👈 updated to brand green
+      backgroundColor: const Color(0xFF0B6E4F),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              'assets/images/brand_logo.png',
-              width: 200,
-              height: 80,
-              fit: BoxFit.contain,
+            // Temporarily replace image with text to test
+            const Text(
+              'Mbeku',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 40),
             const CircularProgressIndicator(
