@@ -2,8 +2,21 @@ import 'package:flutter/material.dart';
 import '../widgets/custom_textfield.dart';
 import '../widgets/custom_button.dart';
 
-class SignupScreen extends StatelessWidget {
+class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
+
+  @override
+  State<SignupScreen> createState() => _SignupScreenState();
+}
+
+class _SignupScreenState extends State<SignupScreen> {
+  final TextEditingController _emailController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,11 +96,48 @@ class SignupScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  CustomTextField(
-                    label: 'Email or Phone',
-                    hintText: 'Enter your email/phone',
-                    prefixIcon: Icons.email_outlined,
-                    keyboardType: TextInputType.emailAddress,
+
+                  // Email field with controller
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Email',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          hintText: 'Enter your email',
+                          hintStyle: TextStyle(color: Colors.grey[400]),
+                          prefixIcon: const Icon(Icons.email_outlined,
+                              color: Colors.grey),
+                          filled: true,
+                          fillColor: Colors.grey[50],
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.grey[200]!),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.grey[200]!),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF0F9D58)),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 16),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 20),
                   CustomTextField(
@@ -107,7 +157,19 @@ class SignupScreen extends StatelessWidget {
                   CustomButton(
                     text: 'Create Account',
                     onPressed: () {
-                      Navigator.pushReplacementNamed(context, '/home');
+                      final email = _emailController.text.trim();
+                      if (email.isEmpty || !email.contains('@')) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Enter a valid email')),
+                        );
+                        return;
+                      }
+                      // 👇 Navigate to verification with email
+                      Navigator.pushNamed(
+                        context,
+                        '/verification',
+                        arguments: email,
+                      );
                     },
                     backgroundColor: const Color(0xFF0F9D58),
                     textColor: Colors.white,
@@ -119,24 +181,17 @@ class SignupScreen extends StatelessWidget {
                     backgroundColor: Colors.white,
                     textColor: Colors.black87,
                     borderColor: Colors.grey[300]!,
-                    icon: const Icon(
-                      Icons.g_mobiledata,
-                      color: Colors.red,
-                      size: 28,
-                    ),
+                    icon: const Icon(Icons.g_mobiledata,
+                        color: Colors.red, size: 28),
                   ),
                   const SizedBox(height: 24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        "Have an account? ",
-                        style: TextStyle(color: Colors.grey),
-                      ),
+                      const Text("Have an account? ",
+                          style: TextStyle(color: Colors.grey)),
                       GestureDetector(
-                        onTap: () {
-                          Navigator.pushNamed(context, '/login');
-                        },
+                        onTap: () => Navigator.pushNamed(context, '/login'),
                         child: const Text(
                           'Sign In',
                           style: TextStyle(
